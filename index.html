@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>点亮格子</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="game-wrapper">
+    <h1 class="game-title">点亮格子</h1>
+    <p class="game-subtitle">点亮所有格子 · 挑战最少步数</p>
+
+    <div class="info-bar">
+      <div class="info-item">
+        <div class="info-label">步数</div>
+        <div class="info-value" id="stepCount">0</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">用时</div>
+        <div class="info-value" id="timerDisplay">00:00</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">最佳</div>
+        <div class="info-value" id="bestCount">--</div>
+      </div>
+    </div>
+
+    <div id="canvasContainer">
+      <canvas id="gameCanvas"></canvas>
+    </div>
+
+    <button class="btn-restart" id="restartBtn">重新开始</button>
+
+    <p class="hint-text">点击格子，翻转自身及上下左右相邻格的状态<br>目标：用最少步数点亮全部格子</p>
+  </div>
+
+  <div class="modal-overlay" id="winModal">
+    <div class="modal-card">
+      <div class="modal-title">恭喜通关！</div>
+      <div class="modal-stats">
+        <div class="modal-stat">
+          <div class="modal-stat-label">步数</div>
+          <div class="modal-stat-value" id="winSteps">0</div>
+        </div>
+        <div class="modal-stat">
+          <div class="modal-stat-label">用时</div>
+          <div class="modal-stat-value" id="winTime">00:00</div>
+        </div>
+      </div>
+      <div class="modal-record" id="winRecord"></div>
+      <button class="modal-btn" id="restartBtn2">再来一局</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>
